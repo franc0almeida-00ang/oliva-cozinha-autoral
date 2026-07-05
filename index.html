@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OLIVA — Cozinha Autoral</title>
+<meta name="description" content="OLIVA. Cozinha autoral com ingredientes de estação e produtores locais, em um ambiente feito para o encontro." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #1C1A17;
+    --card: #262320;
+    --accent: #C1502E;
+    --gold: #B08D57;
+    --cream: #F5EFE6;
+    --border: rgba(245,239,230,0.1);
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--cream);
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  svg{ display:block; max-width:100%; }
+  a{ color: inherit; text-decoration: none; }
+  ::selection{ background: var(--accent); color: var(--cream); }
+
+  h1, h2, h3, .serif{
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  em, i, .italic{
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .eyebrow{
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* scroll progress bar */
+  .progress{
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 60;
+    transition: width 0.1s linear;
+  }
+
+  /* reveals */
+  .reveal{
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .reveal.is-visible{ opacity: 1; transform: none; }
+  .reveal-1{ transition-delay: 0.08s; }
+  .reveal-2{ transition-delay: 0.16s; }
+  .reveal-3{ transition-delay: 0.24s; }
+
+  /* nav */
+  nav{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 24px 0;
+    background: rgba(28,26,23,0.35);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s var(--ease), border-color 0.4s var(--ease), padding 0.4s var(--ease);
+  }
+  nav.scrolled{
+    padding: 15px 0;
+    background: rgba(28,26,23,0.86);
+    border-bottom-color: var(--border);
+  }
+  .nav-inner{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo{
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    letter-spacing: 0.05em;
+  }
+  .nav-links{ display: flex; gap: 34px; list-style: none; }
+  .nav-links a{
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    position: relative;
+    padding-bottom: 4px;
+    transition: opacity 0.3s ease;
+  }
+  .nav-links a::after{
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0%;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.35s var(--ease);
+  }
+  .nav-links a:hover{ opacity: 1; }
+  .nav-links a:hover::after{ width: 100%; }
+  .nav-cta{
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .nav-cta:hover{ background: var(--accent); color: var(--cream); }
+
+  /* hero */
+  .hero{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 32px 80px;
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(193,80,46,0.16), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(176,141,87,0.1), transparent 70%);
+  }
+  .hero-inner{ max-width: 860px; }
+  .hero h1{
+    font-size: clamp(2.4rem, 6.4vw, 4.8rem);
+    line-height: 1.12;
+    margin: 26px 0 28px;
+  }
+  .hero p{
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    opacity: 0.75;
+    max-width: 540px;
+    margin: 0 auto 44px;
+  }
+  .hero-actions{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.45s var(--ease);
+  }
+  .btn::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: -1;
+    transition: transform 0.45s var(--ease);
+  }
+  .btn:hover{ color: var(--cream); }
+  .btn:hover::before{ transform: scaleX(1); }
+
+  .link-arrow{
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+  .link-arrow:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* sections */
+  section{ padding: 140px 0; position: relative; }
+  .section-head{ margin-bottom: 56px; max-width: 620px; }
+  .section-head h2{
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-top: 16px;
+  }
+  .section-head p{
+    margin-top: 18px;
+    font-size: 16px;
+    opacity: 0.72;
+  }
+
+  /* cardápio */
+  .menu-list{ border-top: 1px solid var(--border); }
+  .menu-item{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .menu-item-head{
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .menu-item h3{ font-size: 22px; }
+  .menu-tag{
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--gold);
+  }
+  .menu-item p{
+    margin-top: 10px;
+    font-size: 14.5px;
+    opacity: 0.68;
+    max-width: 520px;
+  }
+  .menu-price{
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* chef */
+  .chef-grid{
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .chef-portrait{
+    aspect-ratio: 4/5;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(193,80,46,0.5), transparent 60%),
+      radial-gradient(circle at 70% 80%, rgba(176,141,87,0.4), transparent 60%),
+      linear-gradient(160deg, #2b2723, #1c1a17 70%);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .chef-portrait::after{
+    content: 'B.S.';
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--cream);
+    opacity: 0.55;
+    letter-spacing: 0.05em;
+  }
+  .chef-text p{ margin-top: 20px; font-size: 16px; opacity: 0.78; max-width: 520px; }
+  .chef-quote{
+    margin-top: 34px;
+    padding-left: 24px;
+    border-left: 2px solid var(--accent);
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 19px;
+    max-width: 480px;
+  }
+  .chef-quote span{
+    display: block;
+    margin-top: 14px;
+    font-family: "Inter", sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ambiente */
+  .ambient-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+  .ambient-card{
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: transform 0.5s var(--ease), border-color 0.5s var(--ease);
+  }
+  .ambient-card:hover{ transform: translateY(-8px); border-color: var(--accent); }
+  .ambient-swatch{ height: 190px; }
+  .a1{ background: linear-gradient(150deg, #3a2f26, #1c1a17 75%); }
+  .a2{ background: linear-gradient(150deg, #2f3a2e, #1c1a17 75%); }
+  .a3{ background: linear-gradient(150deg, #3a2a24, #1c1a17 75%); }
+  .ambient-body{ padding: 28px 26px 32px; }
+  .ambient-body h3{ font-size: 19px; margin-bottom: 10px; }
+  .ambient-body p{ font-size: 14.5px; opacity: 0.68; }
+
+  /* reservas CTA band */
+  .cta-band{
+    text-align: center;
+    padding: 130px 0;
+    background: linear-gradient(180deg, transparent, rgba(193,80,46,0.06), transparent);
+  }
+  .cta-band h2{
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    max-width: 700px;
+    margin: 0 auto 36px;
+  }
+
+  /* footer */
+  footer{ padding: 100px 0 44px; border-top: 1px solid var(--border); }
+  .footer-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-bottom: 60px;
+  }
+  .footer-logo{
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.4rem, 5.6vw, 4rem);
+  }
+  .footer-cols{ display: flex; gap: 72px; flex-wrap: wrap; }
+  .footer-col h4{
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .footer-col a, .footer-col p{
+    display: block;
+    font-size: 14.5px;
+    margin-bottom: 9px;
+    opacity: 0.75;
+    transition: opacity 0.3s ease, color 0.3s ease;
+  }
+  .footer-col a:hover{ opacity: 1; color: var(--accent); }
+  .footer-bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  /* responsive */
+  @media (max-width: 860px){
+    .chef-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .ambient-grid{ grid-template-columns: 1fr; }
+    .nav-links{ display: none; }
+    section{ padding: 96px 0; }
+    .cta-band{ padding: 100px 0; }
+    .menu-item{ grid-template-columns: 1fr; }
+    .footer-top{ flex-direction: column; }
+  }
+  @media (max-width: 480px){
+    .wrap{ padding: 0 22px; }
+    .nav-inner{ padding: 0 22px; }
+    .hero{ padding: 120px 22px 60px; }
+    .footer-cols{ gap: 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal{ opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#topo" class="logo">OLIVA</a>
+    <ul class="nav-links">
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#chef">Chef</a></li>
+      <li><a href="#ambiente">Ambiente</a></li>
+      <li><a href="#reservas">Reservas</a></li>
+    </ul>
+    <a href="#reservas" class="nav-cta">Reservar</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="hero-inner">
+    <span class="eyebrow reveal">Cozinha autoral · Ingredientes de estação</span>
+    <h1 class="reveal reveal-1">Uma cozinha que celebra o <em>essencial</em></h1>
+    <p class="reveal reveal-2">Pratos autorais criados a partir de produtores locais, temporada após temporada, em um ambiente pensado para o encontro.</p>
+    <div class="hero-actions reveal reveal-3">
+      <a href="#reservas" class="btn">Reservar mesa</a>
+      <a href="#cardapio" class="link-arrow">Ver cardápio →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="cardapio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cardápio</span>
+        <h2>Destaques da casa</h2>
+        <p>Alguns pratos da temporada atual — o cardápio completo muda a cada estação.</p>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item-head">
+              <h3>Risoto de Cogumelos Selvagens</h3>
+              <span class="menu-tag">Vegetariano</span>
+            </div>
+            <p>Arbóreo, mix de cogumelos frescos, parmesão 24 meses e azeite de ervas.</p>
+          </div>
+          <div class="menu-price">R$ 78</div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item-head">
+              <h3>Cordeiro Assado 12 Horas</h3>
+              <span class="menu-tag">Especialidade da casa</span>
+            </div>
+            <p>Cordeiro cozido lentamente, purê de mandioquinha e jus de ervas do jardim.</p>
+          </div>
+          <div class="menu-price">R$ 96</div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item-head">
+              <h3>Robalo em Crosta de Ervas</h3>
+              <span class="menu-tag">Peixe do dia</span>
+            </div>
+            <p>Robalo fresco, crosta de ervas finas, legumes glaceados e beurre blanc.</p>
+          </div>
+          <div class="menu-price">R$ 89</div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div>
+            <div class="menu-item-head">
+              <h3>Tarte Tatin de Pera</h3>
+              <span class="menu-tag">Sobremesa</span>
+            </div>
+            <p>Pera caramelizada, massa amanteigada e sorvete de baunilha artesanal.</p>
+          </div>
+          <div class="menu-price">R$ 42</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chef">
+    <div class="wrap">
+      <div class="chef-grid">
+        <div class="chef-portrait reveal"></div>
+        <div class="chef-text reveal reveal-1">
+          <span class="eyebrow">O chef</span>
+          <h2>Uma cozinha assinada por Bruno Salgado</h2>
+          <p>Formado em gastronomia e com passagens por cozinhas na Europa, o chef Bruno Salgado voltou ao Brasil para criar uma culinária autoral que valoriza produtores locais e técnicas contemporâneas.</p>
+          <p>Cada prato do cardápio nasce de uma pesquisa constante sobre ingredientes de estação e memórias afetivas da cozinha brasileira.</p>
+          <div class="chef-quote">
+            "Cozinhar é um ato de cuidado — com quem planta, com quem prepara e com quem se senta à mesa."
+            <span>Bruno Salgado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ambiente">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Ambiente</span>
+        <h2>Feito para o encontro</h2>
+      </div>
+      <div class="ambient-grid">
+        <article class="ambient-card reveal">
+          <div class="ambient-swatch a1"></div>
+          <div class="ambient-body">
+            <h3>Salão Principal</h3>
+            <p>Iluminação baixa, madeira de demolição e uma cozinha aberta que convida à conversa.</p>
+          </div>
+        </article>
+        <article class="ambient-card reveal reveal-1">
+          <div class="ambient-swatch a2"></div>
+          <div class="ambient-body">
+            <h3>Terraço</h3>
+            <p>Mesas ao ar livre, cercadas por plantas, para jantares mais descontraídos.</p>
+          </div>
+        </article>
+        <article class="ambient-card reveal reveal-2">
+          <div class="ambient-swatch a3"></div>
+          <div class="ambient-body">
+            <h3>Adega</h3>
+            <p>Uma seleção de rótulos nacionais e importados, curada a dedo.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="reservas">
+    <div class="wrap">
+      <span class="eyebrow reveal">Reservas</span>
+      <h2 class="reveal reveal-1">Sua mesa está <em>esperando</em>.</h2>
+      <a href="tel:+551130405060" class="btn reveal reveal-2">Reservar agora</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo reveal">OLIVA</div>
+      <div class="footer-cols">
+        <div class="footer-col reveal">
+          <h4>Horário</h4>
+          <p>Ter – Sáb: 19h às 00h</p>
+          <p>Dom: 12h às 16h</p>
+          <p>Seg: Fechado</p>
+        </div>
+        <div class="footer-col reveal reveal-1">
+          <h4>Endereço</h4>
+          <p>Rua dos Jasmins, 214</p>
+          <p>Jardins, São Paulo — SP</p>
+        </div>
+        <div class="footer-col reveal reveal-2">
+          <h4>Contato</h4>
+          <a href="tel:+551130405060">(11) 3040-5060</a>
+          <a href="mailto:reservas@oliva.com.br">reservas@oliva.com.br</a>
+          <a href="#">@oliva.cozinha</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OLIVA. Cozinha autoral.</span>
+      <span>Feito em São Paulo.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var nav = document.getElementById('nav');
+    var progress = document.getElementById('progress');
+
+    function onScroll(){
+      if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+      else{ nav.classList.remove('scrolled'); }
+
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progress.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var revealEls = document.querySelectorAll('.reveal');
+    if(reduced || !('IntersectionObserver' in window)){
+      revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+    } else {
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+      revealEls.forEach(function(el){ observer.observe(el); });
+    }
+  })();
+</script>
+
+</body>
+</html>
